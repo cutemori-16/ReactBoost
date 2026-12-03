@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101426"><meta name="description" content="ReactBoost creator community">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg">
+<title>ReactBoost</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><span class="logo">♥</span><span>ReactBoost<small>CREATOR COMMUNITY</small></span></div><span id="connection" class="tag">Connecting…</span></header>
+<main>
+<section id="authView" class="auth card">
+ <div class="eyebrow">WELCOME TO REACTBOOST</div><h1>Grow together.<br><em>Earn together.</em></h1>
+ <p class="muted">A community platform for creator feedback, content ideas, and promotional opportunities.</p>
+ <div class="switch"><button id="showLogin" class="selected">Log in</button><button id="showSignup">Create account</button></div>
+ <form id="authForm">
+  <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+  <label id="nameWrap" class="hidden">Display name<input id="displayName" maxlength="40" placeholder="Your name"></label>
+  <label>Password<input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label>
+  <button class="primary wide" id="authSubmit">Log in</button>
+ </form><p id="authMessage" class="message" role="status"></p>
+ <p class="tiny">By joining, you agree to participate respectfully. ReactBoost does not sell or automate fake social reactions.</p>
+</section>
+
+<section id="appView" class="hidden">
+ <div class="welcome"><div><div class="eyebrow" id="roleLabel">MEMBER DASHBOARD</div><h1>Hello, <span id="helloName">Creator</span> 👋</h1><p class="muted">Your creator community space.</p></div><button id="logout" class="ghost">Log out</button></div>
+ <div class="balance card"><div><span class="muted">YOUR COIN BALANCE</span><div id="balance" class="coins">0</div><small id="balanceHint">Earn coins through approved community activities.</small></div><span class="coinIcon">◉</span></div>
+ <nav id="memberTabs" class="tabs"><button data-panel="activities" class="active">Activities</button><button data-panel="rewards">Rewards</button><button data-panel="history">My activity</button></nav>
+ <section id="activities" class="panel">
+  <div class="sectionTitle"><div><h2>Earn community coins</h2><p class="muted">Submit genuine work for owner review.</p></div></div>
+  <div id="taskList" class="stack"></div>
+ </section>
+ <section id="rewards" class="panel hidden"><div class="sectionTitle"><div><h2>Community rewards</h2><p class="muted">Redeem coins for creator-support opportunities.</p></div></div><div id="serviceList" class="stack"></div></section>
+ <section id="history" class="panel hidden"><h2>My requests & orders</h2><div id="myHistory" class="stack"></div></section>
+ <section id="adminPanel" class="hidden">
+  <div class="adminBanner"><div><div class="eyebrow">OWNER CONTROL CENTER</div><h2>Admin dashboard 👑</h2><p>Unlimited owner coins · Secure owner permissions</p></div><span class="crown">♛</span></div>
+  <div class="adminGrid"><div class="mini card"><small>REGISTERED MEMBERS</small><b id="userCount">—</b></div><div class="mini card"><small>PENDING REQUESTS</small><b id="pendingCount">—</b></div><div class="mini card"><small>OWNER BALANCE</small><b>∞</b></div></div>
+  <nav class="tabs adminTabs"><button data-admin="requests" class="active">Requests</button><button data-admin="members">Members</button><button data-admin="catalog">Rewards</button></nav>
+  <section id="adminRequests" class="adminSection"><h3>Pending activity requests</h3><div id="requestList" class="stack"></div></section>
+  <section id="adminMembers" class="adminSection hidden"><h3>Manage member coins</h3><div id="memberList" class="stack"></div></section>
+  <section id="adminCatalog" class="adminSection hidden"><h3>Manage reward listings</h3><form id="newService" class="card"><label>Reward title<input id="serviceTitle" required maxlength="60"></label><label>Description<input id="serviceDesc" required maxlength="180"></label><label>Coin cost<input id="serviceCost" type="number" min="1" max="100000" required></label><button class="primary">Add reward</button></form><div id="adminServiceList" class="stack"></div></section>
+ </section>
+</section>
+</main><footer>ReactBoost · Independent creator community · Not affiliated with Meta</footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="/app.js"></script>
+</body></html>
